@@ -73,6 +73,7 @@ function makeForm(
     })
 
     let decryptButton = makeWithText("button", "Descriptografar")
+
     decryptButton.addEventListener("click", (event:Event) => {
         input.value = decrypt(output.value, keyInput.value)
         event.preventDefault()
@@ -144,6 +145,7 @@ let hillForm = makeForm(
         keyLabelText: "Chave",
         keyInputRegex: "[A-Za-z]+",
         outputLabelText: "Texto cifrado",
+        observations: "A chave deve ter um número de caracteres equivalente a um quadrado perfeito: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100…"
     }
 )
 
