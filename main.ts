@@ -1,0 +1,148 @@
+import OTP from "./cyphers/otp.js";
+
+let d = document
+function make(kind:string) { return d.createElement(kind) }
+let root = d.getElementById("root")
+
+function makeWithText(element:string, text:string): HTMLElement {
+    let newElement = make(element)
+    newElement.innerText = text
+    return newElement
+}
+
+function makeForm(
+    headerText:string,
+    encrypt:Function,
+    decrypt:Function,
+    fields: {
+        inputLabelText:string,
+        inputType?:string, // takes precedence over regex
+        inputRegex?:string,
+        keyLabelText:string,
+        keyInputType?:string, // takes precedence over regex
+        keyInputRegex?:string,
+        outputLabelText:string,
+        outputType?:string, // takes precedence over regex
+        outputRegex?:string,
+        observations?:string,
+    }
+) {
+    let form = make("form")
+
+    let header = makeWithText("h2", headerText)
+    form.append(header)
+
+    let input:any = make("input")
+    if (fields.inputType) {
+        input.type = fields.inputType
+    } else if (fields.inputRegex) {
+        input.pattern = fields.inputRegex
+    }
+    let inputLabel = makeWithText("label", fields.inputLabelText)
+    inputLabel.append(input)
+    form.append(inputLabel)
+
+    let keyInput:any = make("input")
+    if (fields.keyInputType) {
+        keyInput.type = fields.keyInputType
+    } else if (fields.keyInputRegex) {
+        keyInput.pattern = fields.keyInputRegex
+    }
+    let keyInputLabel = makeWithText("label", fields.keyLabelText)
+    keyInputLabel.append(keyInput)
+    form.append(keyInputLabel)
+
+    let output:any = make("input")
+    if (fields.outputType) {
+        output.type = fields.outputType
+    } else if (fields.outputRegex) {
+        output.pattern = fields.outputRegex
+    }
+    let outputLabel = makeWithText("label", fields.outputLabelText)
+    outputLabel.append(output)
+    form.append(outputLabel)
+
+    let encryptButton = makeWithText("button", "Criptografar")
+
+    encryptButton.addEventListener("click", (event:Event) => {
+        output.value = encrypt(input.value, keyInput.value)
+        event.preventDefault()
+    })
+
+    let decryptButton = makeWithText("button", "Descriptografar")
+    decryptButton.addEventListener("click", (event:Event) => {
+        input.value = decrypt(output.value, keyInput.value)
+        event.preventDefault()
+    })
+
+    let clearButton = makeWithText("button", "Limpar")
+    clearButton.addEventListener("click", (event:Event) => {
+        input.value = ""
+        output.value = ""
+        keyInput.value = ""
+        event.preventDefault()
+    })
+
+    let observations = makeWithText("p", fields.observations ?? "")
+
+    form.append(observations, encryptButton, decryptButton, clearButton)
+    return form
+}
+
+let otpForm = makeForm(
+    "One Time Pad",
+    OTP.encrypt,
+    OTP.decrypt,
+    {
+        inputLabelText: "Número em texto puro",
+        keyLabelText: "Chave",
+        keyInputType: "number",
+        inputType: "number",
+        outputLabelText: "Número cifrado",
+        outputType: "number",
+        observations: "Todos os valores devem ser numéricos e possuir o mesmo tamanho."
+    }
+)
+
+// let caesarForm = makeForm(
+//     "Cifra de César", {
+//         inputLabelText: "Texto puro",
+//         inputRegex: "[a-zA-Z]+",
+//         keyInputLabelText: "Chave",
+//         keyInputType: "number",
+//         outputLabelText: "Texto cifrado",
+//         outputRegex: "[a-zA-Z]+",
+//     }
+// )
+
+// let vigenereForm = makeForm(
+//     "Cifra Vigenère", {
+//         inputLabelText: "Texto puro",
+//         inputRegex: "[a-zA-Z]+ [a-zA-Z]+ [a-zA-Z]+ [a-zA-Z ]+",
+//         keyInputLabelText: "Chave",
+//         keyInputRegex: "[a-zA-Z]+",
+//         outputLabelText: "Texto cifrado",
+//     }
+// )
+
+// let hillForm = makeForm(
+//     "Cifra de Hill", {
+//         inputLabelText: "Texto puro",
+//         inputRegex: "[A-Za-z]+",
+//         keyInputLabelText: "Chave",
+//         keyInputRegex: "[A-Za-z]+",
+//         outputLabelText: "Texto cifrado",
+//     }
+// )
+
+let header = makeWithText("h1", "quadcypher")
+let intro = makeWithText("p", "Após modificar um valor, clique fora da caixa de texto para processá-lo.")
+
+root?.append(
+    header,
+    intro,
+    otpForm,
+    // caesarForm,
+    // vigenereForm,
+    // hillForm
+)
