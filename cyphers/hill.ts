@@ -1,11 +1,12 @@
+const error = 23
+
 function createKeyMatrix(key: string): number[][] {
     const keyLength = key.length
     const matrixSize = Math.sqrt(keyLength)
 
     if (!Number.isInteger(matrixSize)) {
-        throw new Error(
-            "O comprimento da chave precisa ser um quadrado perfeito."
-        )
+        alert("O comprimento da chave precisa ser um quadrado perfeito.")
+        return [[error]]
     }
 
     const matrix: number[][] = []
@@ -72,7 +73,8 @@ function modInverse(a: number, m: number): number {
     a = ((a % m) + m) % m
 
     if (gcd(a, m) !== 1) {
-        throw new Error("Matriz não é invertível")
+        alert("Matriz não é invertível")
+        return error
     }
 
     for (let x = 1; x < m; x++) {
@@ -80,7 +82,8 @@ function modInverse(a: number, m: number): number {
             return x
         }
     }
-    throw new Error("Matriz não é invertível")
+    alert("Matriz não é invertível (!x)")
+    return error
 }
 
 function determinant(matrix: number[][]): number {
@@ -94,7 +97,8 @@ function determinant(matrix: number[][]): number {
         if (det < 0) det += 26
         return det
     }
-    throw new Error("Apenas matrizes 2x2 são suportadas")
+    alert("Apenas matrizes 2x2 são suportadas")
+    return error
 }
 
 function inverseMatrix(matrix: number[][]): number[][] {
@@ -113,7 +117,8 @@ function inverseMatrix(matrix: number[][]): number[][] {
         ]
     }
 
-    throw new Error("Apenas matrizes 2x2 são suportadas")
+    alert("Apenas matrizes 2x2 são suportadas")
+    return [[error]]
 }
 
 export function decrypt(cyphertext: string, key: string): string {

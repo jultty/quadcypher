@@ -144,11 +144,11 @@ let hillForm = makeForm(
         inputLabelText: "Texto puro",
         inputRegex: "[A-Z]+",
         keyLabelText: "Chave",
-        keyInputRegex: "[A-Z]+",
+        keyInputRegex: "[A-Z]|[A-Z]{4}|[A-Z]{9}|[A-Z]{16}|[A-Z]{25}|[A-Z]{36}",
         outputLabelText: "Texto cifrado",
         observations: "Apenas letras maiúsculas são suportadas. " +
-            "O comprimento da chave deve ser um quadrado perfeito: " +
-            "1, 4, 9, 16, 25, 36, 49, 64, 81, 100…"
+            "O comprimento da chave deve ser um quadrado perfeito " +
+            "(1, 4, 9, 16, 25…) e a chave deve representar uma matriz invertível lida da esquerda para a direita, por exemplo, CBFD, que equivale a [2 1; 5 3]."
     }
 )
 
