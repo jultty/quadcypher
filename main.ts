@@ -104,7 +104,7 @@ let otpForm = makeForm(
         inputType: "number",
         outputLabelText: "Número cifrado",
         outputType: "number",
-        observations: "Todos os valores devem ser numéricos e possuir o mesmo tamanho."
+        observations: "Os valores devem ser números e ter o mesmo tamanho."
     }
 )
 
@@ -132,6 +132,7 @@ let vigenereForm = makeForm(
         keyLabelText: "Chave",
         keyInputRegex: "[a-zA-Z]+",
         outputLabelText: "Texto cifrado",
+        observations: "O texto de entrada deve ter pelo menos quatro palavras."
     }
 )
 
@@ -141,11 +142,13 @@ let hillForm = makeForm(
     Hill.decrypt,
     {
         inputLabelText: "Texto puro",
-        inputRegex: "[A-Za-z]+",
+        inputRegex: "[A-Z]+",
         keyLabelText: "Chave",
-        keyInputRegex: "[A-Za-z]+",
+        keyInputRegex: "[A-Z]+",
         outputLabelText: "Texto cifrado",
-        observations: "A chave deve ter um número de caracteres equivalente a um quadrado perfeito: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100…"
+        observations: "Apenas letras maiúsculas são suportadas. " +
+            "O comprimento da chave deve ser um quadrado perfeito: " +
+            "1, 4, 9, 16, 25, 36, 49, 64, 81, 100…"
     }
 )
 
