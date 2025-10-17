@@ -3,7 +3,9 @@ function createKeyMatrix(key: string): number[][] {
     const matrixSize = Math.sqrt(keyLength)
 
     if (!Number.isInteger(matrixSize)) {
-        throw new Error("Key length must be a perfect square")
+        throw new Error(
+            "O comprimento da chave precisa ser um quadrado perfeito."
+        )
     }
 
     const matrix: number[][] = []
@@ -31,17 +33,15 @@ function multiplyMatrixVector(matrix: number[][], vector: number[]): number[] {
     const result: number[] = []
     const matrixSize = matrix.length
 
-    // Process vector in blocks of matrixSize
     for (let i = 0; i < vector.length; i += matrixSize) {
         const block = vector.slice(i, i + matrixSize)
-        
-        // For each row in the matrix, compute the dot product with the block
+
         for (let row = 0; row < matrixSize; row++) {
             let sum = 0
             for (let col = 0; col < matrixSize; col++) {
                 sum += (matrix[row]![col] || 0) * (block[col] || 0)
             }
-            result.push(((sum % 26) + 26) % 26) // Ensure positive result
+            result.push(((sum % 26) + 26) % 26)
         }
     }
 
@@ -69,20 +69,18 @@ function gcd(a: number, b: number): number {
 }
 
 function modInverse(a: number, m: number): number {
-    // Ensure a is positive and within range
     a = ((a % m) + m) % m
-    
-    // Check if inverse exists (gcd must be 1)
+
     if (gcd(a, m) !== 1) {
-        throw new Error("Matrix is not invertible")
+        throw new Error("Matriz não é invertível")
     }
-    
+
     for (let x = 1; x < m; x++) {
         if ((a * x) % m === 1) {
             return x
         }
     }
-    throw new Error("Matrix is not invertible")
+    throw new Error("Matriz não é invertível")
 }
 
 function determinant(matrix: number[][]): number {
@@ -96,7 +94,7 @@ function determinant(matrix: number[][]): number {
         if (det < 0) det += 26
         return det
     }
-    throw new Error("Only 2x2 matrix inversion supported")
+    throw new Error("Apenas matrizes 2x2 são suportadas")
 }
 
 function inverseMatrix(matrix: number[][]): number[][] {
