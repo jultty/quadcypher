@@ -136,7 +136,7 @@ let otpForm = makeForm(
 // )
 
 let header = makeWithText("h1", "quadcypher")
-let intro = makeWithText("p", "Após modificar um valor, clique fora da caixa de texto para processá-lo.")
+let intro = makeWithText("p", "")
 
 root?.append(
     header,
