@@ -31,18 +31,17 @@ function multiplyMatrixVector(matrix: number[][], vector: number[]): number[] {
     const result: number[] = []
     const matrixSize = matrix.length
 
+    // Process vector in blocks of matrixSize
     for (let i = 0; i < vector.length; i += matrixSize) {
+        const block = vector.slice(i, i + matrixSize)
+        
+        // For each row in the matrix, compute the dot product with the block
         for (let row = 0; row < matrixSize; row++) {
             let sum = 0
             for (let col = 0; col < matrixSize; col++) {
-                const vectorValue = vector[i + col]
-                const matrixRow = matrix[row]
-                const matrixValue = matrixRow ? matrixRow[col] : undefined
-                if (vectorValue !== undefined && matrixValue !== undefined) {
-                    sum += matrixValue * vectorValue
-                }
+                sum += (matrix[row]![col] || 0) * (block[col] || 0)
             }
-            result.push(sum % 26)
+            result.push(((sum % 26) + 26) % 26) // Ensure positive result
         }
     }
 
@@ -60,7 +59,24 @@ export function encrypt(plain: string, key: string): string {
     return numbersToText(encryptedNumbers)
 }
 
+function gcd(a: number, b: number): number {
+    while (b !== 0) {
+        const temp = b
+        b = a % b
+        a = temp
+    }
+    return a
+}
+
 function modInverse(a: number, m: number): number {
+    // Ensure a is positive and within range
+    a = ((a % m) + m) % m
+    
+    // Check if inverse exists (gcd must be 1)
+    if (gcd(a, m) !== 1) {
+        throw new Error("Matrix is not invertible")
+    }
+    
     for (let x = 1; x < m; x++) {
         if ((a * x) % m === 1) {
             return x
@@ -76,7 +92,9 @@ function determinant(matrix: number[][]): number {
         const b = matrix[0][1] || 0
         const c = matrix[1][0] || 0
         const d = matrix[1][1] || 0
-        return a * d - b * c
+        let det = (a * d - b * c) % 26
+        if (det < 0) det += 26
+        return det
     }
     throw new Error("Only 2x2 matrix inversion supported")
 }
