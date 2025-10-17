@@ -113,11 +113,11 @@ let caesarForm = makeForm(
     Caesar.decrypt,
     {
         inputLabelText: "Texto puro",
-        inputRegex: "[a-zA-Z]+",
+        inputRegex: "[a-zA-Z ]+",
         keyLabelText: "Chave",
         keyInputType: "number",
         outputLabelText: "Texto cifrado",
-        outputRegex: "[a-zA-Z]+",
+        outputRegex: "[a-zA-Z ]+",
     }
 )
 
