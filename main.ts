@@ -1,4 +1,7 @@
 import OTP from "./cyphers/otp.js";
+import Caesar from "./cyphers/caesar.js";
+import Vigenere from "./cyphers/vigenere.js";
+import Hill from "./cyphers/hill.js";
 
 let d = document
 function make(kind:string) { return d.createElement(kind) }
@@ -104,45 +107,58 @@ let otpForm = makeForm(
     }
 )
 
-// let caesarForm = makeForm(
-//     "Cifra de César", {
-//         inputLabelText: "Texto puro",
-//         inputRegex: "[a-zA-Z]+",
-//         keyInputLabelText: "Chave",
-//         keyInputType: "number",
-//         outputLabelText: "Texto cifrado",
-//         outputRegex: "[a-zA-Z]+",
-//     }
-// )
+let caesarForm = makeForm(
+    "Cifra de César",
+    Caesar.encrypt,
+    Caesar.decrypt,
+    {
+        inputLabelText: "Texto puro",
+        inputRegex: "[a-zA-Z]+",
+        keyLabelText: "Chave",
+        keyInputType: "number",
+        outputLabelText: "Texto cifrado",
+        outputRegex: "[a-zA-Z]+",
+    }
+)
 
-// let vigenereForm = makeForm(
-//     "Cifra Vigenère", {
-//         inputLabelText: "Texto puro",
-//         inputRegex: "[a-zA-Z]+ [a-zA-Z]+ [a-zA-Z]+ [a-zA-Z ]+",
-//         keyInputLabelText: "Chave",
-//         keyInputRegex: "[a-zA-Z]+",
-//         outputLabelText: "Texto cifrado",
-//     }
-// )
+let vigenereForm = makeForm(
+    "Cifra Vigenère",
+    Vigenere.encrypt,
+    Vigenere.decrypt,
+    {
+        inputLabelText: "Texto puro",
+        inputRegex: "[a-zA-Z]+ [a-zA-Z]+ [a-zA-Z]+ [a-zA-Z ]+",
+        keyLabelText: "Chave",
+        keyInputRegex: "[a-zA-Z]+",
+        outputLabelText: "Texto cifrado",
+    }
+)
 
-// let hillForm = makeForm(
-//     "Cifra de Hill", {
-//         inputLabelText: "Texto puro",
-//         inputRegex: "[A-Za-z]+",
-//         keyInputLabelText: "Chave",
-//         keyInputRegex: "[A-Za-z]+",
-//         outputLabelText: "Texto cifrado",
-//     }
-// )
+let hillForm = makeForm(
+    "Cifra de Hill",
+    Hill.encrypt,
+    Hill.decrypt,
+    {
+        inputLabelText: "Texto puro",
+        inputRegex: "[A-Za-z]+",
+        keyLabelText: "Chave",
+        keyInputRegex: "[A-Za-z]+",
+        outputLabelText: "Texto cifrado",
+    }
+)
 
 let header = makeWithText("h1", "quadcypher")
-let intro = makeWithText("p", "")
+let intro = makeWithText(
+    "p",
+    "Juno Takano (JC3025632) " +
+        "Segurança de Sistemas • IFSP Jacareí • 17 de outubro de 2025"
+)
 
 root?.append(
     header,
     intro,
     otpForm,
-    // caesarForm,
-    // vigenereForm,
-    // hillForm
+    caesarForm,
+    vigenereForm,
+    hillForm
 )
